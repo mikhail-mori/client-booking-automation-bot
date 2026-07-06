@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пульт управления - Алёна День Рождения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .status-bar {
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-item {
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .current-slide-display {
+            font-size: 2em;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 30px;
+            border-radius: 50px;
+        }
+
+        .navigation-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #8b5a8b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.6);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #90ee90, #32cd32);
+            color: white;
+            box-shadow: 0 5px 20px rgba(144, 238, 144, 0.4);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(144, 238, 144, 0.6);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #ffd700, #ffa500);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a5a);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.6);
+        }
+
+        .quick-jump {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .slide-btn {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            border: 2px solid #ffb6c1;
+            color: #8b5a8b;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .slide-btn:hover {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .slide-btn.active {
+            background: linear-gradient(135deg, #ff69b4, #da70d6);
+            color: white;
+            border-color: #da70d6;
+        }
+
+        .audio-section {
+            background: linear-gradient(135deg, #f0f8ff, #e6e6fa);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .audio-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .audio-btn.playing {
+            background: linear-gradient(45deg, #90ee90, #32cd32);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .connection-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .connection-status.connected {
+            background: rgba(144, 238, 144, 0.9);
+            color: #228b22;
+        }
+
+        .connection-status.disconnected {
+            background: rgba(255, 182, 193, 0.9);
+            color: #dc143c;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #fffacd, #fafad2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #ffd700;
+        }
+
+        .info-card h4 {
+            color: #daa520;
+            margin-bottom: 10px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            color: #8b5a8b;
+        }
+
+        .info-card li {
+            padding: 5px 0;
+        }
+
+        .info-card li::before {
+            content: '✨ ';
+        }
+    </style>
+</head>
+<body>
+    <div class="connection-status disconnected" id="connectionStatus">
+        🔌 Подключение...
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🎀 Пульт Управления 🎀</h1>
+            <p>День Рождения Алёны</p>
+        </header>
+
+        <div class="control-panel">
+            <div class="status-bar">
+                <div class="status-item">
+                    <span id="audioStatus">🎵 Аудио готово</span>
+                </div>
+                <div class="current-slide-display">
+                    Слайд: <span id="currentSlideNum">0</span>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <h2 class="section-title">🧭 Навигация</h2>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="prevSlide()">
+                        ⬅️ Назад
+                    </button>
+                    <button class="btn btn-primary" onclick="nextSlide()">
+                        Вперёд ➡️
+                    </button>
+                </div>
+
+                <h3 style="color: #8b5a8b; margin-bottom: 15px;">Быстрый переход:</h3>
+                <div class="quick-jump" id="quickJumpButtons">
+                    <!-- Buttons will be generated dynamically -->
+                </div>
+            </div>
+
+            <div class="audio-section">
+                <h2 class="section-title">🎵 Управление аудио</h2>
+                
+                <div class="audio-controls">
+                    <button class="audio-btn btn-success" id="bgMusicBtn" onclick="toggleBackgroundMusic()">
+                        🎶 Фоновая музыка: ВЫКЛ
+                    </button>
+                    <button class="audio-btn btn-danger" onclick="stopCurrentAudio()">
+                        ⏹️ Стоп
+                    </button>
+                </div>
+
+                <div class="info-card">
+                    <h4>ℹ️ Информация об аудио</h4>
+                    <ul>
+                        <li>Фоновая музыка играет отдельно от конкурсов</li>
+                        <li>При запуске аудио конкурса фоновая музыка ставится на паузу</li>
+                        <li>Аудио запускается после первого взаимодействия с браузером</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="background: linear-gradient(135deg, #e6e6fa, #d8bfd8); border-left-color: #9370db;">
+                <h4 style="color: #9370db;">💡 Советы оператору</h4>
+                <ul>
+                    <li>Используйте стрелки на клавиатуре для быстрой навигации на экране презентации</li>
+                    <li>Следите за индикатором текущего слайда</li>
+                    <li>Заранее подготовьте аудио файлы в папке /audio</li>
+                    <li>Проверьте работу звука перед началом мероприятия</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let currentSlide = 0;
+        let totalSlides = 9;
+        let isBackgroundMusicPlaying = false;
+        let contestData = { contest1: [], contest2: [] };
+
+        // Load contest data to determine total slides
+        async function loadContestData() {
+            try {
+                const response = await fetch('/api/contests');
+                contestData = await response.json();
+                
+                // Calculate total slides
+                totalSlides = 3 + (contestData.contest1.length * 2) + 1 + 1 + contestData.contest2.length + 1;
+                
+                generateQuickJumpButtons();
+            } catch (error) {
+                console.error('Error loading contest data:', error);
+                generateQuickJumpButtons();
+            }
+        }
+
+        // Generate quick jump buttons
+        function generateQuickJumpButtons() {
+            const container = document.getElementById('quickJumpButtons');
+            container.innerHTML = '';
+            
+            const slideNames = ['Титул', 'Пожелания', 'Конкурс 1'];
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'slide-btn' + (i === currentSlide ? ' active' : '');
+                btn.textContent = i + 1;
+                btn.onclick = () => goToSlide(i);
+                container.appendChild(btn);
+            }
+        }
+
+        function updateSlideButtons() {
+            document.querySelectorAll('.slide-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Navigation functions
+        function nextSlide() {
+            socket.emit('next-slide');
+        }
+
+        function prevSlide() {
+            socket.emit('prev-slide');
+        }
+
+        function goToSlide(index) {
+            socket.emit('go-to-slide', index);
+        }
+
+        // Audio control functions
+        function toggleBackgroundMusic() {
+            isBackgroundMusicPlaying = !isBackgroundMusicPlaying;
+            socket.emit('toggle-background-music');
+            
+            const btn = document.getElementById('bgMusicBtn');
+            if (isBackgroundMusicPlaying) {
+                btn.textContent = '🎶 Фоновая музыка: ВКЛ';
+                btn.classList.add('playing');
+            } else {
+                btn.textContent = '🎶 Фоновая музыка: ВЫКЛ';
+                btn.classList.remove('playing');
+            }
+        }
+
+        function stopCurrentAudio() {
+            socket.emit('stop-audio');
+        }
+
+        // Socket event handlers
+        socket.on('connect', () => {
+            console.log('Connected to server');
+            const statusEl = document.getElementById('connectionStatus');
+            statusEl.textContent = '✅ Подключено';
+            statusEl.className = 'connection-status connected';
+            
+            // Request current state
+            socket.emit('request-state');
+        });
+
+        socket.on('disconnect', () => {
+            console.log('Disconnected from server');
+            const statusEl = document.getElementById('connectionStatus');
+            statusEl.textContent = '❌ Отключено';
+            statusEl.className = 'connection-status disconnected';
+        });
+
+        socket.on('state-update', (state) => {
+            currentSlide = state.currentSlide;
+            isBackgroundMusicPlaying = state.isBackgroundMusicPlaying;
+            
+            document.getElementById('currentSlideNum').textContent = currentSlide + 1;
+            updateSlideButtons();
+            
+            const bgBtn = document.getElementById('bgMusicBtn');
+            if (isBackgroundMusicPlaying) {
+                bgBtn.textContent = '🎶 Фоновая музыка: ВКЛ';
+                bgBtn.classList.add('playing');
+            } else {
+                bgBtn.textContent = '🎶 Фоновая музыка: ВЫКЛ';
+                bgBtn.classList.remove('playing');
+            }
+        });
+
+        socket.on('slide-changed', (index) => {
+            currentSlide = index;
+            document.getElementById('currentSlideNum').textContent = index + 1;
+            updateSlideButtons();
+        });
+
+        socket.on('audio-play', (audioData) => {
+            const statusEl = document.getElementById('audioStatus');
+            statusEl.textContent = '🎵 Воспроизведение...';
+            statusEl.style.color = '#228b22';
+        });
+
+        socket.on('audio-stop', () => {
+            const statusEl = document.getElementById('audioStatus');
+            statusEl.textContent = '🎵 Аудио готово';
+            statusEl.style.color = '#8b5a8b';
+        });
+
+        socket.on('background-music-toggle', (isPlaying) => {
+            isBackgroundMusicPlaying = isPlaying;
+            const bgBtn = document.getElementById('bgMusicBtn');
+            
+            if (isPlaying) {
+                bgBtn.textContent = '🎶 Фоновая музыка: ВКЛ';
+                bgBtn.classList.add('playing');
+            } else {
+                bgBtn.textContent = '🎶 Фоновая музыка: ВЫКЛ';
+                bgBtn.classList.remove('playing');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        loadContestData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Презентация - С Днём Рождения, Алёна!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 50%, #d4a5c9 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Slide container */
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            text-align: center;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            box-shadow: 0 20px 80px rgba(255, 105, 180, 0.4);
+            max-width: 80vw;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .garland {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ff69b4 0px,
+                #ff69b4 30px,
+                #ffb6c1 30px,
+                #ffb6c1 60px,
+                #dda0dd 60px,
+                #dda0dd 90px
+            );
+            border-radius: 40px 40px 0 0;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4em;
+            color: #ff69b4;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.4);
+            margin: 40px 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #da70d6;
+            margin: 20px 0;
+        }
+
+        p {
+            font-size: 1.8em;
+            color: #8b5a8b;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .heart {
+            color: #ff69b4;
+            font-size: 1.5em;
+            animation: heartbeat 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .flower {
+            font-size: 3em;
+            margin: 10px;
+            display: inline-block;
+            animation: sway 3s infinite ease-in-out;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 5em;
+            transform: rotate(20deg);
+            opacity: 0.8;
+        }
+
+        .candle {
+            font-size: 4em;
+            margin: 20px;
+            display: inline-block;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        /* Contest styles */
+        .contest-card {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 3px solid #ffb6c1;
+        }
+
+        .lyrics {
+            font-style: italic;
+            font-size: 1.6em;
+            color: #c71585;
+            background: rgba(255, 182, 193, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #ff69b4;
+        }
+
+        .answer {
+            background: linear-gradient(135deg, #e6e6fa, #d8bfd8);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 3px solid #dda0dd;
+        }
+
+        .answer.true {
+            border-color: #90ee90;
+            background: linear-gradient(135deg, #f0fff0, #e6ffe6);
+        }
+
+        .answer.false {
+            border-color: #ffb6c1;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+        }
+
+        .todo-item {
+            background: linear-gradient(135deg, #fffacd, #fafad2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 3px solid #ffd700;
+            font-size: 1.5em;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .status-badge.real {
+            background: linear-gradient(45deg, #90ee90, #32cd32);
+            color: white;
+        }
+
+        .status-badge.fake {
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+            color: white;
+        }
+
+        /* Navigation hint */
+        .nav-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 1em;
+            color: #8b5a8b;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Slide indicator */
+        .slide-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #ff69b4;
+            transform: scale(1.3);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: fall 5s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .audio-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            color: #ff69b4;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        .list-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px 25px;
+            margin: 10px 0;
+            border-radius: 15px;
+            font-size: 1.4em;
+            border-left: 5px solid #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <div class="audio-indicator" id="audioIndicator">🎵 Аудио готово</div>
+
+    <div class="slide-container">
+        <!-- Slide 0: Title -->
+        <div class="slide active" data-slide="0">
+            <div class="garland"></div>
+            <div class="ribbon">🎀</div>
+            
+            <h1><span class="heart">💖</span> С Днём Рождения, Алёна! <span class="heart">💖</span></h1>
+            
+            <div class="flowers">
+                <span class="flower">🌸</span>
+                <span class="flower">🌺</span>
+                <span class="flower">🌷</span>
+                <span class="flower">🌹</span>
+                <span class="flower">💐</span>
+            </div>
+
+            <p style="margin-top: 30px; font-size: 2em; color: #ff69b4;">
+                Ты особенная! ✨<br>
+                Пусть всё сбывается! 🌟
+            </p>
+
+            <div class="candles">
+                <span class="candle">🕯️</span>
+                <span class="candle">🎂</span>
+                <span class="candle">🕯️</span>
+            </div>
+        </div>
+
+        <!-- Slide 1: Wishes -->
+        <div class="slide" data-slide="1">
+            <div class="garland"></div>
+            <h2>💝 Пожелания 💝</h2>
+            
+            <div class="list-item">🌟 Будь всегда такой же прекрасной!</div>
+            <div class="list-item">💫 Пусть каждый день приносит радость!</div>
+            <div class="list-item">🦋 Мечты сбываются!</div>
+            <div class="list-item">🌈 Улыбайся чаще!</div>
+            <div class="list-item">💖 Люби и будь любимой!</div>
+            
+            <div class="flowers" style="margin-top: 30px;">
+                <span class="flower">🌸</span>
+                <span class="flower">🌺</span>
+                <span class="flower">🌷</span>
+            </div>
+        </div>
+
+        <!-- Slide 2: Rules / Intro to Contest 1 -->
+        <div class="slide" data-slide="2">
+            <div class="garland"></div>
+            <h2>🎤 Конкурс 1: Песня-небылица 🎤</h2>
+            
+            <p style="font-size: 1.6em; margin-top: 30px;">
+                <span class="heart">💖</span> Правила игры <span class="heart">💖</span>
+            </p>
+            
+            <div class="contest-card">
+                <p>Я буду зачитывать отрывки из песен...</p>
+                <p>Ваша задача — угадать:</p>
+                <p style="font-size: 1.8em; color: #ff69b4; font-weight: bold;">
+                    Реальная это песня или выдумка?
+                </p>
+            </div>
+            
+            <p style="margin-top: 30px;">
+                <span class="flower">🎵</span> Готовы? Начинаем! <span class="flower">🎵</span>
+            </p>
+        </div>
+
+        <!-- Slide 3+: Contest 1 slides (dynamic) -->
+        <div class="slide" data-slide="3" id="contest1-question">
+            <div class="garland"></div>
+            <h2>🎤 Вопрос <span id="c1-q-num">1</span></h2>
+            
+            <div class="contest-card">
+                <p style="font-size: 1.4em; color: #8b5a8b;">Как вы думаете, эта песня:</p>
+                <div class="lyrics" id="c1-lyrics">
+                    "Текст песни..."
+                </div>
+                <p style="font-size: 1.6em;">Реальная или выдуманная?</p>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="4" id="contest1-answer">
+            <div class="garland"></div>
+            <h2>🎤 Ответ</h2>
+            
+            <div class="answer" id="c1-answer-card">
+                <div class="status-badge" id="c1-status">РЕАЛЬНАЯ</div>
+                <h3 id="c1-name" style="font-size: 2em; margin: 20px 0;">Название песни</h3>
+                <p id="c1-author" style="font-size: 1.6em;">Исполнитель</p>
+                <p id="c1-explanation" style="margin-top: 20px; font-style: italic;">Пояснение...</p>
+            </div>
+        </div>
+
+        <!-- Slide: Contest 1 Results -->
+        <div class="slide" data-slide="5">
+            <div class="garland"></div>
+            <h2>🏆 Итоги первого конкурса 🏆</h2>
+            
+            <div class="contest-card">
+                <p style="font-size: 2em; color: #ff69b4;">Молодцы все участники!</p>
+                <p style="font-size: 1.6em; margin-top: 20px;">
+                    <span class="flower">🌟</span> Давайте поаплодируем! <span class="flower">🌟</span>
+                </p>
+            </div>
+            
+            <div class="candles" style="margin-top: 30px;">
+                <span class="candle">👏</span>
+                <span class="candle">🎉</span>
+                <span class="candle">👏</span>
+            </div>
+        </div>
+
+        <!-- Slide: Contest 2 Intro -->
+        <div class="slide" data-slide="6">
+            <div class="garland"></div>
+            <h2>💃 Конкурс 2: Активный 💃</h2>
+            
+            <p style="font-size: 1.6em; margin-top: 30px;">
+                <span class="heart">💖</span> Сейчас будем веселиться! <span class="heart">💖</span>
+            </p>
+            
+            <div class="contest-card">
+                <p style="font-size: 1.8em;">Под музыку нужно будет выполнить задание!</p>
+                <p style="font-size: 1.6em; margin-top: 20px;">
+                    Танцуем, показываем, поём!
+                </p>
+            </div>
+            
+            <div class="flowers" style="margin-top: 30px;">
+                <span class="flower">💃</span>
+                <span class="flower">🕺</span>
+                <span class="flower">🎵</span>
+            </div>
+        </div>
+
+        <!-- Slide: Contest 2 Task (dynamic) -->
+        <div class="slide" data-slide="7" id="contest2-task">
+            <div class="garland"></div>
+            <h2 id="c2-name">Название задания</h2>
+            
+            <div class="todo-item">
+                <p style="font-size: 1.4em; color: #8b5a8b;">Задание:</p>
+                <p id="c2-todo" style="font-size: 1.8em; font-weight: bold; color: #ff69b4;">
+                    Текст задания...
+                </p>
+            </div>
+            
+            <div class="flowers" style="margin-top: 30px;">
+                <span class="flower">🎵</span>
+                <span class="flower">💃</span>
+                <span class="flower">🎶</span>
+            </div>
+        </div>
+
+        <!-- Slide: Final -->
+        <div class="slide" data-slide="8">
+            <div class="garland"></div>
+            <div class="ribbon">🎀</div>
+            
+            <h1><span class="heart">💖</span> С Днём Рождения! <span class="heart">💖</span></h1>
+            
+            <p style="font-size: 2em; color: #ff69b4; margin-top: 30px;">
+                Алёна, ты чудесная!<br>
+                Спасибо что ты с нами! 🥳
+            </p>
+            
+            <div class="candles" style="margin-top: 40px;">
+                <span class="candle">🎂</span>
+                <span class="candle">🎁</span>
+                <span class="candle">🎈</span>
+                <span class="candle">🎉</span>
+            </div>
+            
+            <div class="flowers" style="margin-top: 30px;">
+                <span class="flower">🌸</span>
+                <span class="flower">🌺</span>
+                <span class="flower">🌷</span>
+                <span class="flower">🌹</span>
+                <span class="flower">💐</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-indicator" id="slideIndicator"></div>
+    
+    <div class="nav-hint">
+        ⌨️ Стрелки ← → или Пробел для навигации
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let currentSlide = 0;
+        let totalSlides = 9;
+        let contestData = { contest1: [], contest2: [] };
+        let currentContest1Index = 0;
+        let currentContest2Index = 0;
+        let isShowingQuestion = true;
+
+        // Load contest data
+        async function loadContestData() {
+            try {
+                const response = await fetch('/api/contests');
+                contestData = await response.json();
+                
+                // Calculate total slides based on contest data
+                // Slide 0-2: intro slides (3)
+                // Contest 1: each item has question + answer (contest1.length * 2)
+                // Slide after contest 1: results (1)
+                // Contest 2 intro: (1)
+                // Contest 2: each item (contest2.length)
+                // Final slide: (1)
+                totalSlides = 3 + (contestData.contest1.length * 2) + 1 + 1 + contestData.contest2.length + 1;
+                
+                updateSlideIndicator();
+            } catch (error) {
+                console.error('Error loading contest data:', error);
+            }
+        }
+
+        // Create slide indicators
+        function updateSlideIndicator() {
+            const indicator = document.getElementById('slideIndicator');
+            indicator.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === currentSlide ? ' active' : '');
+                indicator.appendChild(dot);
+            }
+        }
+
+        // Show specific slide
+        function showSlide(index) {
+            currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
+            
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Determine which slide to show
+            let slideToShow;
+            
+            if (currentSlide === 0) slideToShow = document.querySelector('[data-slide="0"]');
+            else if (currentSlide === 1) slideToShow = document.querySelector('[data-slide="1"]');
+            else if (currentSlide === 2) slideToShow = document.querySelector('[data-slide="2"]');
+            else if (currentSlide >= 3 && currentSlide < 3 + contestData.contest1.length * 2) {
+                // Contest 1 slides
+                const relativeIndex = currentSlide - 3;
+                if (relativeIndex % 2 === 0) {
+                    // Question slide
+                    isShowingQuestion = true;
+                    currentContest1Index = Math.floor(relativeIndex / 2);
+                    updateContest1Question();
+                    slideToShow = document.querySelector('[data-slide="3"]');
+                } else {
+                    // Answer slide
+                    isShowingQuestion = false;
+                    updateContest1Answer();
+                    slideToShow = document.querySelector('[data-slide="4"]');
+                }
+            } else if (currentSlide === 3 + contestData.contest1.length * 2) {
+                // Contest 1 results
+                slideToShow = document.querySelector('[data-slide="5"]');
+            } else if (currentSlide === 3 + contestData.contest1.length * 2 + 1) {
+                // Contest 2 intro
+                slideToShow = document.querySelector('[data-slide="6"]');
+            } else if (currentSlide > 3 + contestData.contest1.length * 2 + 1 && 
+                       currentSlide <= 3 + contestData.contest1.length * 2 + 1 + contestData.contest2.length) {
+                // Contest 2 tasks
+                currentContest2Index = currentSlide - (3 + contestData.contest1.length * 2 + 2);
+                updateContest2Task();
+                slideToShow = document.querySelector('[data-slide="7"]');
+            } else {
+                // Final slide
+                slideToShow = document.querySelector('[data-slide="8"]');
+            }
+            
+            if (slideToShow) {
+                slideToShow.classList.add('active');
+            }
+            
+            // Update indicators
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            
+            // Notify server
+            socket.emit('go-to-slide', currentSlide);
+        }
+
+        function updateContest1Question() {
+            const item = contestData.contest1[currentContest1Index];
+            if (item) {
+                document.getElementById('c1-q-num').textContent = currentContest1Index + 1;
+                document.getElementById('c1-lyrics').textContent = `"${item.lyrics}"`;
+            }
+        }
+
+        function updateContest1Answer() {
+            const item = contestData.contest1[currentContest1Index];
+            if (item) {
+                const card = document.getElementById('c1-answer-card');
+                const status = document.getElementById('c1-status');
+                
+                card.className = 'answer ' + (item.exists ? 'true' : 'false');
+                status.className = 'status-badge ' + (item.exists ? 'real' : 'fake');
+                status.textContent = item.exists ? '✅ РЕАЛЬНАЯ' : '❌ ВЫДУМКА';
+                document.getElementById('c1-name').textContent = item.name;
+                document.getElementById('c1-author').textContent = item.author || 'Народная';
+                document.getElementById('c1-explanation').textContent = item.explanation;
+                
+                // Play audio if exists
+                if (item.exists && item.audio_path) {
+                    socket.emit('play-audio', { 
+                        src: item.audio_path, 
+                        type: 'contest' 
+                    });
+                }
+            }
+        }
+
+        function updateContest2Task() {
+            const item = contestData.contest2[currentContest2Index];
+            if (item) {
+                document.getElementById('c2-name').textContent = `🎵 ${item.name}`;
+                document.getElementById('c2-todo').textContent = item.todo;
+                
+                // Play audio
+                if (item.path) {
+                    socket.emit('play-audio', { 
+                        src: item.path, 
+                        type: 'contest' 
+                    });
+                }
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        // Socket events
+        socket.on('state-update', (state) => {
+            currentSlide = state.currentSlide;
+            showSlide(currentSlide);
+        });
+
+        socket.on('slide-changed', (index) => {
+            currentSlide = index;
+            showSlide(currentSlide);
+        });
+
+        socket.on('audio-play', (audioData) => {
+            const indicator = document.getElementById('audioIndicator');
+            indicator.textContent = '🎵 Воспроизведение...';
+            indicator.style.background = 'rgba(144, 238, 144, 0.9)';
+        });
+
+        socket.on('audio-stop', () => {
+            const indicator = document.getElementById('audioIndicator');
+            indicator.textContent = '🎵 Аудио готово';
+            indicator.style.background = 'rgba(255, 255, 255, 0.9)';
+        });
+
+        socket.on('background-music-toggle', (isPlaying) => {
+            const indicator = document.getElementById('audioIndicator');
+            if (isPlaying) {
+                indicator.textContent = '🎵 Фоновая музыка играет';
+                indicator.style.background = 'rgba(144, 238, 144, 0.9)';
+            } else {
+                indicator.textContent = '🔇 Фоновая музыка пауза';
+                indicator.style.background = 'rgba(255, 182, 193, 0.9)';
+            }
+        });
+
+        // Initialize
+        loadContestData().then(() => {
+            showSlide(0);
+        });
+
+        // Request current state on connect
+        setTimeout(() => {
+            socket.emit('request-state');
+        }, 500);
+    </script>
+</body>
+</html>
